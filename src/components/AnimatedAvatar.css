@@ -1,0 +1,35 @@
+.avatar { width: 100%; aspect-ratio: 1270 / 1674; }
+.portrait { position: relative; transform-origin: 50% 73%; pointer-events: none; }
+.portrait img { width: 100%; height: auto; }
+
+/* The aligned crops share the same 680 × 300 window on the centre image. */
+.portrait .eye-crop {
+  position: absolute;
+  top: 26.284%;
+  left: 15.748%;
+  width: 53.543%;
+  mask-image:
+    radial-gradient(ellipse 21% 34% at 25% 70%, black 66%, transparent),
+    radial-gradient(ellipse 24% 37% at 73% 49%, black 66%, transparent);
+  opacity: 0;
+  transition: opacity 75ms ease-out;
+}
+.portrait[data-gaze="upper-left"] .upper-left,
+.portrait[data-gaze="upper-right"] .upper-right,
+.portrait[data-gaze="left"] .left,
+.portrait[data-gaze="right"] .right,
+.portrait[data-gaze="up"] .up,
+.portrait[data-gaze="down"] .down { opacity: 1; }
+
+.portrait .closed {
+  transition: opacity 65ms ease-in;
+}
+.portrait[data-blink] .closed {
+  opacity: 1;
+  transition: opacity 40ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait { transform: none !important; }
+  .portrait img:not(:first-child) { display: none; }
+}

@@ -1,0 +1,146 @@
+---
+import AnimatedAvatar from "../components/AnimatedAvatar";
+import '@fontsource-variable/inter';
+import '../styles/portfolio.css';
+
+const projects = [
+  {slug: 'brealit', title: 'Сайт ПО-разработчика в сфере промышленной безопасности', year: 2025, type: 'Сайт', wide: true},
+  {slug: 'auto', title: 'Дизайн-система Auto.ru', year: 2026, type: 'Дизайн-система'},
+  {slug: 'taskee', title: 'SaaS-платформа', year: 2025, type: 'Веб-интерфейс'},
+  {slug: 'fleet', title: 'Платформа для управления беспилотниками', year: 2025, type: 'Веб-интерфейс'},
+  {slug: 'investment', title: 'Инвестиционный сайт Кириллица', year: 2025, type: 'Сайт', wide: true},
+  {slug: 'dental', title: 'Сайт для стоматологии', year: 2024, type: 'Сайт'},
+];
+
+const approaches = [
+  ['End-to-End UX/UI', 'Самостоятельно веду весь дизайн-процесс от исследования и концепции до презентации и Design Review'],
+  ['Легко вникаю в контекст', 'Не боюсь смены ниш и неопределенности. Задам правильные вопросы и разложу все по полочкам'],
+  ['Внедряю в работу AI', 'Ускоряю рутину нейросетями, чтобы беречь время команды и быстрее выдавать классный результат'],
+];
+
+const skills = [
+  ['End-to-End UX/UI', 'UX-исследования', 'Дизайн-системы', 'Прототипирование', 'Дизайн-концепции', 'Адаптивный дизайн', 'UX-копирайтинг', 'Доступность (WCAG)', 'Handoff', 'Спецификации', 'Design Review', 'Анимация'],
+  ['Мультизадачность', 'Эмпатия', 'Инициативность', 'Критическое мышление', 'Автономия', 'Презентация', 'Аргументация решений', 'Кросс-командное взаимодействие'],
+];
+
+const tools = [
+  ['Figma', 'figma'], ['Adobe Photoshop', 'photoshop'],
+  ['Adobe Illustrator', 'illustrator'], ['Яндекс.Метрика', 'yandex'],
+  ['Claude', 'claude'], ['Gemini', 'gemini'],
+  ['GPT', 'gpt'], ['Midjourney', 'midjourney'],
+  ['NanoBanana', 'nanobanana'], ['Grok', 'midjourney'],
+  ['Recraft', 'recraft'], ['SVGator', 'svgator'],
+];
+const email = 'sinitsianka@gmail.com';
+const resume = 'mailto:' + email + '?subject=' + encodeURIComponent('Запрос резюме');
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Анна Синицкая, UX/UI дизайнер. Избранные проекты, дизайн-системы и сайты." />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Анна Синицкая — UX/UI дизайнер</title>
+  </head>
+  <body id="top">
+    <header class="header wrap">
+      <a class="signature" href="#top">
+        <span>Анна Синицкая</span>
+        <small>UX/UI дизайнер с 2023</small>
+      </a>
+      <nav class="navigation" aria-label="Главная навигация">
+        <a class="about-link" href="#about"><img src="/assets/nav-spark.svg" alt="" width="24" height="24" />Обо мне</a>
+        <span class="telegram" aria-disabled="true">Telegram</span>
+        <a class="button" href={resume}>Резюме</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero wrap" aria-labelledby="intro" data-hero>
+        <h1 id="intro">
+          <span class="hero-line"><span class="handwritten">Привет!</span> Я — Аня,</span>
+          <span class="hero-line">UX/UI дизайнер</span>
+        </h1>
+        <AnimatedAvatar client:load intensity={1} />
+        <p class="hero-note">3+ года опыта в агентствах и продукте. Включаюсь в проект на любом этапе и нахожу изящные решения даже с неясными вводными</p>
+      </section>
+
+      <section class="projects wrap" aria-labelledby="work">
+        <h2 class="sr-only" id="work">Избранные проекты</h2>
+        {projects.map(({slug, title, year, type, wide}, index) => (
+          <article class:list={['project', slug, { wide }]} data-reveal>
+            <div class="cover">
+              <img class="cover-image" src={`/assets/${slug}.webp`} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" alt="" />
+              {slug === 'investment' && <img class="cover-inset" src="/assets/investment.webp" loading="lazy" decoding="async" alt="" />}
+            </div>
+            <h3>{title}</h3>
+            <ul class="tags" aria-label="Год и тип проекта">
+              <li>Кейс {year}</li><li>{type}</li>
+            </ul>
+          </article>
+        ))}
+      </section>
+
+      <section class="about wrap" id="about" aria-labelledby="about-title">
+        <div class="about-intro" data-reveal>
+          <h2 id="about-title">Обо мне</h2>
+          <p>путешествую, ловлю лучшие идеи и воплощаю<br class="about-break" /> их в сильный дизайн, выращиваю кота и комнатные растения</p>
+        </div>
+        <img class="collage" src="/assets/about-collage.webp" width="2400" height="752" alt="Коллаж с отзывом, кадрами из путешествий, фотографиями Ани, кота и комнатных растений" loading="lazy" decoding="async" data-reveal />
+      </section>
+
+      <div class="details wrap">
+        <section class="info-section" aria-labelledby="approach">
+          <h2 id="approach" data-reveal>Мой подход</h2>
+          <div class="approaches">
+            {approaches.map(([title, description], index) => (
+              <article class="approach" data-reveal>
+                <h3><img src={index === 0 ? '/assets/approach-spark.svg' : '/assets/approach-spark-alt.svg'} alt="" width="28" height="28" />{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section class="info-section" aria-labelledby="skills">
+          <h2 id="skills" data-reveal>Харды и софты</h2>
+          <div class="skills" data-reveal>
+            {skills.map(group => <ul>{group.map(skill => <li>{skill}</li>)}</ul>)}
+          </div>
+        </section>
+        <section class="info-section toolbox" aria-labelledby="tools">
+          <h2 id="tools" data-reveal>Инструменты</h2>
+          <ul>
+            {tools.map(([tool, icon]) => (
+              <li data-reveal><img src={`/assets/tool-${icon}.svg`} alt="" loading="lazy" />{tool}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer" data-footer>
+      <div class="footer-shape shape-burst" aria-hidden="true"><img src="/assets/footer-burst.svg" alt="" width="1131" height="1157" /></div>
+      <div class="footer-shape shape-square" aria-hidden="true"><div></div></div>
+      <div class="wrap footer-inner">
+        <div class="footer-main">
+          <h2 data-reveal>Буду рада<br />познакомиться!</h2>
+          <address class="contacts">
+            <span class="telegram" aria-disabled="true">Telegram</span>
+            <a href={`mailto:${email}`}>{email}</a>
+            <a class="button" href={resume}>Резюме</a>
+          </address>
+        </div>
+        <div class="footer-end">
+          <a href="#top">Анна Синицкая</a>
+          <span>UX/UI дизайнер с 2023</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>
